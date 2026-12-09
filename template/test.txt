@@ -1,0 +1,2 @@
+app name is: ${{values.app_name}}
+env is: ${{values.app_env}}
