@@ -26,7 +26,13 @@ spec:
           enum:
             - dev
             - prod
-
+        repoUrl:
+          title: Repository Location
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts:
+              - github.com
 
   steps:
     - id: fetch-base
@@ -42,8 +48,6 @@ spec:
       name: Publish
       action: publish:github
       input:
-        allowedHosts:
-          - github.com
         description: This is ${{ parameters.component_id }}
         repoUrl: github.com?owner=avigalp&repo=${{parameters.component_id}}
         protectDefaultBranch: false
